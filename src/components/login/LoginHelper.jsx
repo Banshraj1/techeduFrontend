@@ -39,7 +39,7 @@ function LoginHelper() {
                 setResponse(res.data);
                 dispatch(authLogin(res.data));
             })
-            .catch((err) => console.error(err));
+            .catch((err) => console.error(err.response.data));
     };
     // console.log(response);
 

@@ -29,9 +29,9 @@ function Signup() {
       phone: formData.phone,
     };
     axios
-      .post(REGISTER_URI, newPost)
-      .then((res) => setResponse(res))
-      .catch((err) => setError(err));
+        .post(REGISTER_URI, newPost)
+        .then((res) => setResponse(res))
+        .catch((err) => setError(err.response.data));
   };
 
   return (

@@ -18,8 +18,11 @@ async function getPlaylist(playlistId) {
         // console.log(response);
         return response.data;
     } catch (error) {
-        console.log("Error occured during getting playlist::", error);
-        throw error;
+        console.error(
+            "Error occured during getting playlist::",
+            error.response.data,
+        );
+        throw error.response;
     }
 }
 export { getPlaylist };
@@ -32,7 +35,7 @@ export { getPlaylist };
 //         axios
 //             .post("https://jsonplaceholder.typicode.com/posts", newPost)
 //             .then((res) => setResponse(res.data))
-//             .catch((err) => console.error(err));
+//             .catch((err) => console.error(err.response.data));
 //     };
 
 //     return (

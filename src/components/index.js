@@ -20,7 +20,7 @@ import { getMovie } from "./card/getMovie.js";
 import VerifyOTP from "./verifiyotp/VerifyOTP.jsx";
 import Development from "./development/Development.jsx";
 import { OTPSignup } from "./signup/index.js";
-
+import { Payment, Product, PaymentSuccess } from "./premium/index.js";
 export {
     Home,
     About,
@@ -36,6 +36,9 @@ export {
     Slider,
     Layout,
     Input,
+    Payment,
+    PaymentSuccess,
+    Product,
     Successfull,
     SignupSuccessfull,
     Sponsor,

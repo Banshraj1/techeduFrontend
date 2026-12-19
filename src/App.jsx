@@ -37,7 +37,7 @@ function App() {
                     useDispatch(authLogin(res.data));
                 })
                 .catch((e) => {
-                    console.error(e);
+                    console.error(e.response.data);
                 });
         } catch (error) {
             throw new Error("some error occured during getting current user");

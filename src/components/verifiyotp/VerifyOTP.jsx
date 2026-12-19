@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Input } from "../utils/Input";
-import {VERIFY_OTP_URI} from "../Constanst.js"
+import { VERIFY_OTP_URI } from "../Constanst.js";
 
 function VerifyOTP() {
     const [formData, setFormData] = useState({
@@ -24,7 +24,7 @@ function VerifyOTP() {
         axios
             .post(VERIFY_OTP_URI, newPost)
             .then((res) => setResponse(res))
-            .catch((err) => setError(err));
+            .catch((err) => setError(err.response.data));
     };
 
     return (

@@ -23,6 +23,8 @@ import {
     WatchVideo,
     WatchPage,
     Development,
+    Payment,
+    PaymentSuccess,
 } from "./components/index.js";
 
 const router = createBrowserRouter([
@@ -38,6 +40,8 @@ const router = createBrowserRouter([
             { path: "/watch/:movieId", element: <WatchPage /> },
             { path: "/verify", element: <VerifyOTP /> },
             { path: "/dev", element: <Development /> },
+            { path: "/plans", element: <Payment /> },
+            { path: "/PaymentSuccess", element: <PaymentSuccess /> },
         ],
     },
 ]);

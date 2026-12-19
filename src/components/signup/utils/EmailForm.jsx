@@ -21,14 +21,14 @@ function EmailForm({ email, setEmail, setVerifyOTP }) {
             GET_OTP_URI,
         );
         axios
-            .post(GET_OTP_URI, {email})
+            .post(GET_OTP_URI, { email })
             .then((res) => {
                 // setResponse(res)
                 console.log(res);
                 setIsDisabled(true);
                 setVerifyOTP(true);
             })
-            .catch((err) => setError(err));
+            .catch((err) => setError(err.response.data));
     };
     const clickHandler=()=>{
         setIsDisabled(true);

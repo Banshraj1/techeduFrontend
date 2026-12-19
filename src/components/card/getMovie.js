@@ -15,7 +15,10 @@ export const getMovie = async (movieId) => {
         // console.log(response.data);
         return response.data;
     } catch (error) {
-        console.log("some error occured during fetching movie details", error);
+        console.log(
+            "some error occured during fetching movie details",
+            error.response.data,
+        );
         throw error;
     }
 };

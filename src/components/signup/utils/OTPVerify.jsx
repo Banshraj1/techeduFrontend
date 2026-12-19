@@ -28,7 +28,7 @@ function OTPVerify({ email, SetIsVerified }) {
                 SetIsVerified(true);
                 setIsDisabled(true);
             })
-            .catch((err) => setError(err));
+            .catch((err) => setError(err.response.data));
     };
      const clickHandler=()=>{
         setIsDisabled(true);
@@ -37,6 +37,7 @@ function OTPVerify({ email, SetIsVerified }) {
         <>
             <form onSubmit={submitHandler}>
                 <div>enter OTP send on email {email}</div>
+                <p>check spam folder</p>
                 <Input
                     type="number"
                     className="border border-gray-300 rounded py-2 px-4"

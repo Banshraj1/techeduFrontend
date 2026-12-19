@@ -36,7 +36,7 @@ function DetailedForm({ email }) {
         axios
             .post(REGISTER_URI, newPost)
             .then((res) => setResponse(res))
-            .catch((err) => setError(err));
+            .catch((err) => setError(err.response.data));
     };
 
     return (

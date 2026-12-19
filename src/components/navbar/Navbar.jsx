@@ -13,6 +13,7 @@ import { GET_CURRENT_USER, LOGOUT_URI } from "../Constanst";
 // import { Container } from './styles';
 
 function Navbar() {
+    const [ERROR, setERROR] = useState(null);
     const { user, isLoggedIn } = useSelector((state) => state.auth);
     const dispatch = useDispatch();
     console.log(user);
@@ -32,7 +33,11 @@ function Navbar() {
                 dispatch(authLogin(res.data.data));
             })
             .catch((e) => {
-                console.error("error inside getcurrent user method", e);
+                setERROR(e.response.data);
+                console.error(
+                    "error inside getcurrent user method::",
+                    e.response.data.message,
+                );
             });
     };
     useEffect(getCurrentUser, []);
@@ -50,7 +55,10 @@ function Navbar() {
                 alert("logged out");
             })
             .catch((error) => {
-                console.log("something went wrong during logging out", error);
+                console.log(
+                    "something went wrong during logging out",
+                    error.response.data,
+                );
             });
     }
 
@@ -88,7 +96,7 @@ function Navbar() {
 
                     {isLoggedIn ? (
                         <button
-                            className="hover:text-gray-300 border-b-2 border-transparent" 
+                            className="hover:text-gray-300 border-b-2 border-transparent"
                             onClick={logoutHandler}
                         >
                             Logout
