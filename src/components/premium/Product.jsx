@@ -1,26 +1,33 @@
 import axios from "axios";
 import React from "react";
-import { BASE_URI, MIDDLE_URI } from "../Constanst";
+import {
+    PREFIX_URI,
+    PAYMENT_VERIFICATION_URI,
+    GET_RAZORPAY_KEY_URI,
+} from "../Constanst";
+import {
+    login as authLogin,
+} from "../../store/authSlice";
+import { useSelector } from "react-redux";
 // import { Container } from './styles';
 
 function Product({ duration, price }) {
+    const userDetails = useSelector((state) => state.auth.user);
+    console.log("here is product lig for data of user", userDetails);
     const checkOutHandler = async (amount) => {
         // note point the amount passed in the function is in paise example if i want to create an order for 245.29 rupees then i need to pass 24529 as amount
         // console.log(amount);
-        const { data: keyData } = await axios.get(
-            `${BASE_URI}${MIDDLE_URI}/getkey`,
-            {
-                withCredentials: true,
-            },
-        );
+        const { data: keyData } = await axios.get(`${GET_RAZORPAY_KEY_URI}`, {
+            withCredentials: true,
+        });
         const { key } = keyData;
         const { data: orderData } = await axios.post(
-            `${BASE_URI}${MIDDLE_URI}/payment/process`,
+            `${PREFIX_URI}/payment/process`,
             { amount },
             { withCredentials: true },
         );
         const { order } = orderData;
-        console.log(`${BASE_URI}${MIDDLE_URI}/paymentVerification`);
+        // console.log(`${PAYMENT_VERIFICATION_URI}`);
 
         var options = {
             key, // Enter the Key ID generated from the Dashboard
@@ -30,17 +37,17 @@ function Product({ duration, price }) {
             description: "Test Transaction",
             image: "https://example.com/your_logo",
             order_id: order.id, // This is a sample Order ID. Pass the `id` obtained in the response of Step 1
-            callback_url: `${BASE_URI}${MIDDLE_URI}paymentVerification`,
+            callback_url: `${PAYMENT_VERIFICATION_URI}`,
             prefill: {
-                // TODO :: change name and details
                 //We recommend using the prefill parameter to auto-fill customer's contact information especially their phone number
-                name: "Customer Name", //your customer's name
-                email: "customer@gmail.com",
-                contact: "1234567890", //Provide the customer's phone number for better conversion rates
+                name: userDetails?.username, //your customer's name
+                email: userDetails?.email,
+                contact: userDetails?.phone, //Provide the customer's phone number for better conversion rates
             },
             notes: {
                 address: "Razorpay Corporate Office",
                 notes: order.notes,
+                email:userDetails?.email
             },
             theme: {
                 color: "#3399cc",

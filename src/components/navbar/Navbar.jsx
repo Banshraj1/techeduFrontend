@@ -50,7 +50,6 @@ function Navbar() {
             })
             .then((res) => {
                 console.log(res);
-
                 dispatch(authLogout());
                 alert("logged out");
             })

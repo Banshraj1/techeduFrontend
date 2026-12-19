@@ -7,7 +7,7 @@ export const getMovie = async (movieId) => {
         // console.log(movieId);
         const response = await api.get(
             // TODO :: improve api link
-            `${BASE_URI}${MIDDLE_URI}admin/v/get/video/${movieId}`,
+            `${BASE_URI}${MIDDLE_URI}/admin/v/get/video/${movieId}`,
             {
                 withCredentials: true,
             },

@@ -7,10 +7,11 @@ async function getPlaylist(playlistId) {
         // const response = await axios.post(
         //   "http://localhost:8000/techedu/v1/admin/p/get/playlist/",
         //   { playlistId },
+        // http://localhost:8000/techedu/v1/p/get/playlist/6aae45e5043becc66f60730e
         // );
         // console.log(playlistId);
-        const get_playlist_uri = `${BASE_URI}${MIDDLE_URI}admin/${GET_PLAYLIST_URI}/${playlistId}`;
         // console.log(get_playlist_uri);
+        const get_playlist_uri = `${GET_PLAYLIST_URI}/${playlistId}`;
 
         const response = await axios.get(get_playlist_uri, {
             withCredentials: true,
